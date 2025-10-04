@@ -1,37 +1,27 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; 
-import './profile.css';
-
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "./profile.css";
 
 function App() {
-
   const navigate = useNavigate();
 
-  const avatarOptions = [
-    '/avatar1.jpeg',
-    '/avatar2.jpeg',
-    '/avatar3.jpeg',
-  ];
+  const avatarOptions = ["/avatar1.jpeg", "/avatar2.jpeg", "/avatar3.jpeg"];
 
   const [user, setUser] = useState({
-    name: 'Samuel',
-    avatar: '/avatar1.jpeg',
+    name: "Samuel",
+    avatar: "/avatar1.jpeg",
     trashCollected: 128, // Used for level
   });
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [currentFrame, setCurrentFrame] = useState(0);
 
-  const pixelFrames = [
-    '/pixel1.png',
-    '/pixel2.png',
-    '/pixel3.png',
-  ];
+  const pixelFrames = ["/pixel1.png", "/pixel2.png", "/pixel3.png"];
 
   // Pixel animation loop
   useState(() => {
     const interval = setInterval(() => {
-      setCurrentFrame(prev => (prev + 1) % pixelFrames.length);
+      setCurrentFrame((prev) => (prev + 1) % pixelFrames.length);
     }, 1000);
     return () => clearInterval(interval);
   }, []);
@@ -44,7 +34,7 @@ function App() {
   };
 
   const handleBack = () => {
-    navigate('/');  // This will redirect to the home page
+    navigate("/"); // This will redirect to the home page
   };
 
   const maxTrash = 200; // max for level bar
@@ -59,25 +49,7 @@ function App() {
 
         {/* Top-right profile */}
         <div className="top-right-avatar">
-          <img
-            src={user.avatar}
-            alt="Profile"
-            className="profile-avatar"
-            onClick={handleAvatarClick}
-          />
-          {dropdownOpen && (
-            <div className="avatar-dropdown">
-              {avatarOptions.map((img, i) => (
-                <img
-                  key={i}
-                  src={img}
-                  alt="avatar option"
-                  className="avatar-option"
-                  onClick={() => handleAvatarChange(img)}
-                />
-              ))}
-            </div>
-          )}
+          <img src={"/pfp.png"} alt="Profile" className="profile-avatar" />
         </div>
 
         {/* Pixel character */}
@@ -90,7 +62,6 @@ function App() {
 
           <div className="character-name">Samuel</div>
         </div>
-        
 
         {/* Level bar */}
         <div className="level-container">
@@ -101,33 +72,34 @@ function App() {
               style={{ width: `${levelPercentage}%` }}
             ></div>
           </div>
-          <p className="level-value">{user.trashCollected} / {maxTrash} kg</p>
+          <p className="level-value">
+            {user.trashCollected} / {maxTrash} kg
+          </p>
         </div>
 
         <div className="widget-container">
-        <h3 className="widget-title">Distribution of Trash</h3>
-        <div className="widget-bar">
-          <span>Compost</span>
-          <div className="bar-background">
-            <div className="bar-fill compost" style={{ width: '50%' }}></div>
+          <h3 className="widget-title">Distribution of Trash</h3>
+          <div className="widget-bar">
+            <span>Compost</span>
+            <div className="bar-background">
+              <div className="bar-fill compost" style={{ width: "50%" }}></div>
+            </div>
+          </div>
+
+          <div className="widget-bar">
+            <span>Recycle</span>
+            <div className="bar-background">
+              <div className="bar-fill recycle" style={{ width: "30%" }}></div>
+            </div>
+          </div>
+
+          <div className="widget-bar">
+            <span>Trash</span>
+            <div className="bar-background">
+              <div className="bar-fill trash" style={{ width: "20%" }}></div>
+            </div>
           </div>
         </div>
-
-        <div className="widget-bar">
-          <span>Recycle</span>
-          <div className="bar-background">
-            <div className="bar-fill recycle" style={{ width: '30%' }}></div>
-          </div>
-        </div>
-
-        <div className="widget-bar">
-          <span>Trash</span>
-          <div className="bar-background">
-            <div className="bar-fill trash" style={{ width: '20%' }}></div>
-          </div>
-        </div>
-      </div>
-
       </div>
     </div>
   );
